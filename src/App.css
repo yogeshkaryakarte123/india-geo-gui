@@ -1,0 +1,655 @@
+/* =====================================================
+   GLOBAL STYLES
+===================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+  background: #ffffff;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* =====================================================
+   APPLICATION LAYOUT
+===================================================== */
+
+.app {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+  min-height: 60px;
+  background: #16324f;
+  color: #ffffff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.header span {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   WORKSPACE
+===================================================== */
+
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+  width: 350px;
+  min-width: 350px;
+  height: 100%;
+  padding: 18px;
+  background: #f3f5f7;
+  border-right: 1px solid #cbd5e1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar h3 {
+  color: #16324f;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.sidebar h4 {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.sidebar label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* =====================================================
+   FORM CONTROLS
+===================================================== */
+
+.sidebar input[type="text"],
+.sidebar input[type="number"],
+.sidebar input[type="url"],
+.sidebar select {
+  display: block;
+  width: 100%;
+  min-height: 37px;
+  padding: 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13px;
+}
+
+.sidebar input:focus,
+.sidebar select:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.sidebar button {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #e2e8f0;
+  color: #16324f;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background-color 0.15s ease;
+}
+
+.sidebar button:hover:not(:disabled) {
+  background: #cbd5e1;
+}
+
+.sidebar button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   GIS DATA MANAGER
+===================================================== */
+
+.sidebar .upload-button {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+}
+
+.sidebar .upload-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.sidebar > button:not(.upload-button) {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* =====================================================
+   STATUS MESSAGES
+===================================================== */
+
+.status {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #475569;
+  margin: 15px 0;
+  padding: 10px;
+  background: #e2e8f0;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.h3-help {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+/* =====================================================
+   MAP LAYER LIST
+===================================================== */
+
+.layer-list {
+  margin-top: 10px;
+}
+
+.layer-item {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.layer-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.layer-title input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.layer-title input[type="color"] {
+  width: 32px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.layer-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.layer-item small {
+  display: block;
+  margin: 8px 0;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.layer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.layer-actions button {
+  flex: 1;
+  min-width: 0;
+}
+
+.layer-actions .remove-button {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.layer-actions .remove-button:hover {
+  background: #fecaca;
+}
+
+/* =====================================================
+   ANALYSIS PANELS
+===================================================== */
+
+.h3-tool {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+
+.h3-tool h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: #16324f;
+  font-size: 16px;
+}
+
+.h3-tool h4 {
+  margin-top: 15px;
+  margin-bottom: 10px;
+  color: #334155;
+  font-size: 13px;
+}
+
+.h3-tool button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* =====================================================
+   PRIMARY ACTION BUTTONS
+===================================================== */
+
+.h3-tool .generate-h3-button {
+  margin-top: 18px;
+  padding: 12px;
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+}
+
+.h3-tool .generate-h3-button:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.h3-tool .generate-h3-button:disabled {
+  background: #9ca3af;
+  color: #ffffff;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   MULTIPLE POLYGON SELECTION
+===================================================== */
+
+.polygon-selection-tool {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.polygon-selection-tool h4 {
+  margin-top: 0;
+}
+
+.h3-tool .polygon-select-button {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+}
+
+.h3-tool .polygon-select-button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.h3-tool .finish-selection-button {
+  background: #16a34a;
+  color: #ffffff;
+  font-weight: 600;
+  border: none;
+}
+
+.h3-tool .finish-selection-button:hover:not(:disabled) {
+  background: #15803d;
+}
+
+.h3-tool .clear-selection-button {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 600;
+  border: 1px solid #fecaca;
+}
+
+.h3-tool .clear-selection-button:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.selection-count {
+  margin-top: 12px;
+  padding: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 5px;
+  font-size: 13px;
+  color: #1e40af;
+}
+
+.selection-count strong {
+  font-size: 16px;
+}
+
+.polygon-selected-message {
+  padding: 10px;
+  margin-top: 12px;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 5px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   SPATIAL OVERLAY INDICATORS
+===================================================== */
+
+.scoring-indicator {
+  margin-top: 14px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.scoring-indicator h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.scoring-indicator strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #16324f;
+  font-size: 13px;
+}
+
+.scoring-indicator label {
+  margin-top: 10px;
+}
+
+.scoring-indicator .remove-button {
+  margin-top: 15px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.scoring-indicator .remove-button:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+/* =====================================================
+   ANALYSIS SUMMARY
+===================================================== */
+
+.overlay-summary {
+  margin-top: 14px;
+  padding: 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #1e40af;
+}
+
+.overlay-summary h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #1e40af;
+}
+
+.overlay-summary strong {
+  font-size: 13px;
+}
+
+.overlay-summary p {
+  margin: 7px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   SUITABILITY SCORE LEGEND
+===================================================== */
+
+.suitability-legend {
+  margin-top: 16px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+}
+
+.suitability-legend h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #334155;
+}
+
+.legend-item span {
+  display: inline-block;
+  width: 20px;
+  height: 15px;
+  border: 1px solid #94a3b8;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+/* =====================================================
+   GEOPARQUET EXPORT BUTTON
+===================================================== */
+
+.h3-tool .export-button {
+  margin-top: 16px;
+  padding: 12px;
+  background: #0f766e;
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+}
+
+.h3-tool .export-button:hover:not(:disabled) {
+  background: #115e59;
+}
+
+/* =====================================================
+   MAP VIEW
+===================================================== */
+
+.map-area {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  background: #e2e8f0;
+}
+
+/* =====================================================
+   MAPLIBRE POPUPS
+===================================================== */
+
+.attribute-popup {
+  max-height: 320px;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+}
+
+.attribute-popup h3 {
+  font-size: 14px;
+  margin: 5px 0 10px;
+  color: #16324f;
+}
+
+.attribute-popup table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.attribute-popup th,
+.attribute-popup td {
+  border: 1px solid #e2e8f0;
+  padding: 6px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.attribute-popup th {
+  background: #f1f5f9;
+  font-weight: 600;
+}
+
+.attribute-popup td {
+  background: #ffffff;
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 300px;
+    min-width: 300px;
+    padding: 14px;
+  }
+
+  .header h2 {
+    font-size: 18px;
+  }
+
+  .header span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 10px 12px;
+  }
+
+  .header h2 {
+    font-size: 15px;
+  }
+
+  .header span {
+    display: none;
+  }
+
+  .sidebar {
+    width: 250px;
+    min-width: 250px;
+    padding: 10px;
+  }
+
+  .sidebar h3 {
+    font-size: 15px;
+  }
+
+  .h3-tool {
+    padding: 10px;
+  }
+
+  .layer-item {
+    padding: 9px;
+  }
+}
